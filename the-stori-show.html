@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Stori Show — Bluey Review</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #EEF6FF;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 32px 16px 60px;
+    color: #1a2a3a;
+  }
+
+  .pod-wrap {
+    max-width: 600px;
+    width: 100%;
+  }
+
+  .studio-header {
+    display: flex; align-items: center; gap: 14px;
+    background: #fff;
+    border: 0.5px solid #cde;
+    border-radius: 14px;
+    padding: 14px 18px; margin-bottom: 1.5rem;
+    box-shadow: 0 2px 12px rgba(30,80,160,0.07);
+  }
+  .on-air {
+    background: #e24b4a; color: #fff;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    padding: 3px 10px; border-radius: 99px;
+    text-transform: uppercase; flex-shrink: 0; margin-left: auto;
+  }
+  .show-name {
+    font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 800;
+    color: #1a2a3a; line-height: 1.2;
+  }
+  .show-sub { font-size: 12px; color: #5a7a9a; font-weight: 600; }
+
+  .progress-track {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem;
+  }
+  .progress-bar-bg {
+    flex: 1; height: 6px; background: #dde8f5;
+    border-radius: 99px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; background: #378ADD; border-radius: 99px;
+    transition: width 0.45s ease;
+  }
+  .progress-label { font-size: 12px; color: #5a7a9a; font-weight: 700; white-space: nowrap; }
+
+  .bubble-wrap { display: flex; flex-direction: column; gap: 14px; margin-bottom: 1.25rem; }
+
+  .bubble {
+    display: flex; gap: 10px; align-items: flex-start;
+    animation: fadeUp 0.35s ease;
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+  }
+  .avatar.dad { background: #B5D4F4; color: #0C447C; }
+  .avatar.stori { background: #C0DD97; color: #27500A; }
+
+  .speech {
+    background: #fff;
+    border: 0.5px solid #cde;
+    border-radius: 0 14px 14px 14px;
+    padding: 12px 16px; flex: 1;
+  }
+  .speech.stori-speech {
+    border-radius: 14px 0 14px 14px;
+  }
+  .bubble.stori-side { flex-direction: row-reverse; }
+
+  .speaker-label { font-size: 11px; font-weight: 700; color: #5a7a9a; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .speech-text { font-size: 14px; color: #1a2a3a; font-weight: 600; line-height: 1.55; }
+  .speech-hint { font-size: 12px; color: #5a7a9a; margin-top: 6px; font-style: italic; }
+
+  .prefill-tag {
+    display: inline-block; background: #EAF3DE; color: #3B6D11;
+    border: 0.5px solid #97C459; border-radius: 99px;
+    font-size: 11px; font-weight: 700; padding: 2px 10px; margin-bottom: 4px;
+  }
+
+  .response-area { margin-bottom: 1rem; }
+  .stori-label {
+    font-size: 12px; font-weight: 700; color: #3B6D11;
+    margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
+  }
+  .response-area textarea {
+    width: 100%; min-height: 90px; font-family: 'Nunito', sans-serif;
+    font-size: 14px; font-weight: 600; resize: vertical;
+    padding: 12px 14px; border-radius: 12px;
+    border: 1px solid #b8d4ee;
+    background: #fff; color: #1a2a3a; outline: none;
+    transition: border-color 0.2s;
+  }
+  .response-area textarea:focus { border-color: #378ADD; border-width: 1.5px; }
+
+  .stars-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 4px 0 12px; max-width: 300px; }
+  .star-btn {
+    width: 100%; aspect-ratio: 1; border-radius: 50%;
+    border: 1.5px solid #cde; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 20px; transition: transform 0.15s, background 0.15s;
+    color: #aac;
+  }
+  .star-btn.lit { background: #FAEEDA; border-color: #EF9F27; color: #BA7517; transform: scale(1.1); }
+
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  button.pod-btn {
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 14px;
+    padding: 10px 22px; border-radius: 99px; cursor: pointer;
+    border: 1px solid #b8d4ee; background: #fff; color: #1a2a3a;
+    transition: background 0.15s, transform 0.1s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  button.pod-btn:active { transform: scale(0.97); }
+  button.pod-btn.primary { background: #378ADD; color: #fff; border-color: #378ADD; }
+  button.pod-btn.primary:hover { background: #185FA5; }
+  button.pod-btn:not(.primary):hover { background: #f0f6ff; }
+
+  .transcript-box {
+    background: #f5faff;
+    border: 0.5px solid #b8d4ee;
+    border-radius: 14px;
+    padding: 18px 20px; margin-bottom: 1rem;
+    white-space: pre-wrap; font-size: 13px; font-weight: 600;
+    color: #1a2a3a; line-height: 1.85;
+  }
+  .done-header {
+    font-family: 'Baloo 2', cursive; font-size: 1.2rem; font-weight: 800;
+    color: #1a2a3a; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .done-sub { font-size: 13px; color: #5a7a9a; font-weight: 600; margin-bottom: 1rem; }
+  .copied-note { font-size: 12px; color: #3B6D11; font-weight: 700; min-height: 18px; margin-top: 8px; }
+
+  /* Takes vault */
+  .vault-section { margin-top: 2rem; }
+  .vault-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .vault-title {
+    font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 800; color: #1a2a3a;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .vault-count {
+    font-size: 11px; background: #B5D4F4; color: #0C447C;
+    border-radius: 99px; padding: 2px 10px; font-weight: 700;
+  }
+  .take-card {
+    background: #fff; border: 0.5px solid #cde; border-radius: 14px;
+    padding: 14px 16px; margin-bottom: 10px;
+    transition: border-color 0.2s;
+  }
+  .take-card.is-fav { border: 2px solid #EF9F27; background: #FFFDF5; }
+  .take-card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .take-num { font-size: 11px; font-weight: 700; color: #5a7a9a; }
+  .take-stars { font-size: 13px; color: #BA7517; font-weight: 700; }
+  .fav-badge {
+    margin-left: auto; font-size: 11px; font-weight: 700;
+    background: #FAEEDA; color: #BA7517; border-radius: 99px;
+    padding: 2px 10px; border: 0.5px solid #EF9F27;
+  }
+  .take-snippet { font-size: 13px; color: #1a2a3a; font-weight: 600; line-height: 1.55; margin-bottom: 10px; }
+  .take-snippet span { color: #5a7a9a; font-weight: 700; }
+  .take-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  button.take-btn {
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 12px;
+    padding: 6px 16px; border-radius: 99px; cursor: pointer;
+    border: 1px solid #b8d4ee; background: #fff; color: #1a2a3a;
+    transition: background 0.15s, transform 0.1s;
+  }
+  button.take-btn:active { transform: scale(0.97); }
+  button.take-btn.fav-btn { border-color: #EF9F27; color: #BA7517; background: #FFFDF5; }
+  button.take-btn.fav-btn:hover { background: #FAEEDA; }
+  button.take-btn:not(.fav-btn):hover { background: #f0f6ff; }
+  .vault-empty { font-size: 13px; color: #5a7a9a; font-weight: 600; font-style: italic; padding: 8px 0; }
+</style>
+</head>
+<body>
+<div class="pod-wrap">
+  <div class="studio-header">
+    <i class="ti ti-microphone" style="font-size:22px; color:#378ADD;"></i>
+    <div>
+      <div class="show-name">The Stori Show</div>
+      <div class="show-sub">Episode 1 — Bluey Review</div>
+    </div>
+    <div class="on-air">On air</div>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="pBar" style="width:0%"></div>
+    </div>
+    <div class="progress-label" id="pLabel">Question 1 of 6</div>
+  </div>
+
+  <div id="main"></div>
+</div>
+
+<script>
+const steps = [
+  {
+    dadLine: "Welcome to The Stori Show! I'm your host, Dad. Today we have a very special guest — my daughter Stori — here to review the show Bluey. Stori, can you start by introducing yourself to our listeners?",
+    dadHint: "Tell everyone your name and how old you are!",
+    storiFill: null,
+    key: "intro",
+    placeholder: "e.g. Hi! My name is Stori and I'm 5 years old...",
+  },
+  {
+    dadLine: "Amazing! Now, Stori — you told me before we started that Bluey is a great sister and sometimes she's cheeky. Can you tell our listeners a bit more about what Bluey is like as a character?",
+    dadHint: null,
+    storiFill: "Bluey is a great sister and sometimes she's cheeky",
+    key: "character",
+    placeholder: "Tell us more about Bluey...",
+  },
+  {
+    dadLine: "Oh I love that! Now here's a fun question — what is your absolute favourite episode or moment from Bluey? The one that made you laugh the most, or maybe even feel a little emotional?",
+    dadHint: "Think of your favourite game Bluey plays or a funny moment!",
+    storiFill: null,
+    key: "favourite",
+    placeholder: "My favourite episode is... because...",
+  },
+  {
+    dadLine: "That's a great pick! So Stori, when you sit down to watch Bluey — how does it make you feel? Does it make you want to go play?",
+    dadHint: "Happy? Excited? Silly? All of the above?",
+    storiFill: null,
+    key: "feelings",
+    placeholder: "Watching Bluey makes me feel...",
+  },
+  {
+    dadLine: "I love that. Last question before the big rating — who do you think should watch Bluey? Is it just for kids, or do you think mums and dads would enjoy it too?",
+    dadHint: "Who would you recommend it to?",
+    storiFill: null,
+    key: "audience",
+    placeholder: "I think Bluey is great for...",
+  },
+  {
+    dadLine: "Alright Stori, the moment our listeners have been waiting for — the official Stori Show star rating! Out of 10 stars, how many does Bluey get?",
+    dadHint: "Tap the stars to give your rating!",
+    storiFill: null,
+    key: "stars",
+    type: "stars",
+  },
+];
+
+let current = 0;
+let answers = {};
+let stars = 0;
+let takes = [];
+let favIndex = null;
+
+function render() {
+  const total = steps.length;
+  const pct = Math.round((current / total) * 100);
+  document.getElementById('pBar').style.width = pct + '%';
+  document.getElementById('pLabel').textContent = 'Question ' + (current + 1) + ' of ' + total;
+
+  const s = steps[current];
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+
+  const bubbles = document.createElement('div');
+  bubbles.className = 'bubble-wrap';
+
+  const dadBubble = document.createElement('div');
+  dadBubble.className = 'bubble';
+  dadBubble.innerHTML =
+    '<div class="avatar dad">D</div>' +
+    '<div class="speech">' +
+      '<div class="speaker-label">Dad — host</div>' +
+      '<div class="speech-text">' + s.dadLine + '</div>' +
+      (s.dadHint ? '<div class="speech-hint">' + s.dadHint + '</div>' : '') +
+    '</div>';
+  bubbles.appendChild(dadBubble);
+
+  if (s.storiFill) {
+    const sfBubble = document.createElement('div');
+    sfBubble.className = 'bubble stori-side';
+    sfBubble.innerHTML =
+      '<div class="avatar stori">S</div>' +
+      '<div class="speech stori-speech">' +
+        '<div class="speaker-label">Stori — guest</div>' +
+        '<div class="speech-text">' +
+          '<span class="prefill-tag">Already said</span><br>' +
+          '"' + s.storiFill + '"' +
+        '</div>' +
+        '<div class="speech-hint">Add more below or just move on!</div>' +
+      '</div>';
+    bubbles.appendChild(sfBubble);
+  }
+
+  main.appendChild(bubbles);
+
+  const responseArea = document.createElement('div');
+  responseArea.className = 'response-area';
+
+  if (s.type === 'stars') {
+    const lbl = document.createElement('div');
+    lbl.className = 'stori-label';
+    lbl.textContent = "Stori's rating — out of 10";
+    responseArea.appendChild(lbl);
+
+    const grid = document.createElement('div');
+    grid.className = 'stars-grid';
+    for (let i = 1; i <= 10; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'star-btn' + (i <= stars ? ' lit' : '');
+      btn.setAttribute('aria-label', i + ' star' + (i > 1 ? 's' : ''));
+      btn.textContent = '★';
+      btn.addEventListener('click', (function(val) {
+        return function() {
+          stars = val;
+          answers['stars'] = stars;
+          document.querySelectorAll('.star-btn').forEach(function(b, idx) {
+            b.classList.toggle('lit', idx < val);
+          });
+        };
+      })(i));
+      grid.appendChild(btn);
+    }
+    responseArea.appendChild(grid);
+  } else {
+    const lbl = document.createElement('div');
+    lbl.className = 'stori-label';
+    lbl.textContent = "Stori's answer";
+    responseArea.appendChild(lbl);
+
+    const ta = document.createElement('textarea');
+    ta.placeholder = s.placeholder || 'Type here...';
+    ta.value = answers[s.key] || (s.storiFill || '');
+    ta.id = 'ans';
+    responseArea.appendChild(ta);
+    setTimeout(function() { ta.focus(); }, 80);
+  }
+
+  main.appendChild(responseArea);
+
+  const btnRow = document.createElement('div');
+  btnRow.className = 'btn-row';
+
+  if (current > 0) {
+    const back = document.createElement('button');
+    back.className = 'pod-btn';
+    back.textContent = '← Back';
+    back.addEventListener('click', function() { save(); current--; render(); });
+    btnRow.appendChild(back);
+  }
+
+  const next = document.createElement('button');
+  next.className = 'pod-btn primary';
+  const isLast = current === steps.length - 1;
+  next.textContent = isLast ? 'Wrap up the show ■' : 'Next question →';
+  next.addEventListener('click', function() { save(); if (isLast) { showTranscript(); } else { current++; render(); } });
+  btnRow.appendChild(next);
+  main.appendChild(btnRow);
+}
+
+function save() {
+  const ta = document.getElementById('ans');
+  if (ta) answers[steps[current].key] = ta.value.trim();
+}
+
+function showTranscript() {
+  document.getElementById('pBar').style.width = '100%';
+  document.getElementById('pLabel').textContent = 'Show complete!';
+
+  const rating = stars || 10;
+  const starStr = '★'.repeat(rating) + '☆'.repeat(Math.max(0, 10 - rating));
+
+  const transcript = [
+    '🎙️ THE STORI SHOW — Episode 1: Bluey Review',
+    '',
+    'DAD: Welcome to The Stori Show! I\'m your host, Dad. Today we have a very special guest — Stori — here to review Bluey. Stori, introduce yourself!',
+    '',
+    'STORI: ' + (answers.intro || '...'),
+    '',
+    'DAD: Amazing! Now — Bluey is a great sister and sometimes she\'s cheeky. Tell our listeners more about her!',
+    '',
+    'STORI: ' + (answers.character || '...'),
+    '',
+    'DAD: Love it! What\'s your favourite episode or moment from Bluey?',
+    '',
+    'STORI: ' + (answers.favourite || '...'),
+    '',
+    'DAD: Great pick! How does watching Bluey make you feel?',
+    '',
+    'STORI: ' + (answers.feelings || '...'),
+    '',
+    'DAD: Who do you think should watch Bluey?',
+    '',
+    'STORI: ' + (answers.audience || '...'),
+    '',
+    'DAD: And the official Stori Show star rating?',
+    '',
+    'STORI: I give Bluey ' + rating + ' out of 10 stars! ' + starStr,
+    '',
+    'DAD: That\'s a wrap on The Stori Show! Thanks everyone for listening — and thank you to our guest, Stori. Bye bye! 🐾',
+  ].join('\n');
+
+  takes.push({ answers: Object.assign({}, answers), stars: rating, transcript: transcript });
+
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+
+  const header = document.createElement('div');
+  header.className = 'done-header';
+  header.textContent = "■ That's a wrap!";
+  main.appendChild(header);
+
+  const sub = document.createElement('div');
+  sub.className = 'done-sub';
+  sub.textContent = "Here's the full podcast transcript — ready to copy and share!";
+  main.appendChild(sub);
+
+  const box = document.createElement('div');
+  box.className = 'transcript-box';
+  box.textContent = transcript;
+  main.appendChild(box);
+
+  const btnRow = document.createElement('div');
+  btnRow.className = 'btn-row';
+
+  const copyBtn = document.createElement('button');
+  copyBtn.className = 'pod-btn primary';
+  copyBtn.textContent = 'Copy transcript';
+  copyBtn.addEventListener('click', function() {
+    navigator.clipboard.writeText(transcript).then(function() {
+      note.textContent = '✓ Copied to clipboard!';
+      setTimeout(function() { note.textContent = ''; }, 3000);
+    });
+  });
+
+  const restartBtn = document.createElement('button');
+  restartBtn.className = 'pod-btn';
+  restartBtn.textContent = '↺ Record again';
+  restartBtn.addEventListener('click', function() { current = 0; answers = {}; stars = 0; render(); });
+
+  btnRow.appendChild(copyBtn);
+  btnRow.appendChild(restartBtn);
+  main.appendChild(btnRow);
+
+  const note = document.createElement('div');
+  note.className = 'copied-note';
+  main.appendChild(note);
+
+  renderVault(main);
+}
+
+function renderVault(container) {
+  if (takes.length === 0) return;
+
+  const section = document.createElement('div');
+  section.className = 'vault-section';
+  section.id = 'vault';
+
+  const vHeader = document.createElement('div');
+  vHeader.className = 'vault-header';
+  vHeader.innerHTML = '<div class="vault-title">🎞 Takes vault <span class="vault-count">' + takes.length + ' saved</span></div>';
+  section.appendChild(vHeader);
+
+  takes.forEach(function(take, idx) {
+    const card = document.createElement('div');
+    card.className = 'take-card' + (favIndex === idx ? ' is-fav' : '');
+    card.id = 'take-' + idx;
+
+    const cardHeader = document.createElement('div');
+    cardHeader.className = 'take-card-header';
+    cardHeader.innerHTML =
+      '<span class="take-num">Take ' + (idx + 1) + '</span>' +
+      '<span class="take-stars">' + take.stars + '/10 ' + '★'.repeat(Math.min(take.stars, 10)) + '</span>' +
+      (favIndex === idx ? '<span class="fav-badge">★ Favourite</span>' : '');
+    card.appendChild(cardHeader);
+
+    const snippet = document.createElement('div');
+    snippet.className = 'take-snippet';
+    const preview = take.answers.character || take.answers.intro || '...';
+    snippet.innerHTML = '<span>Stori:</span> ' + preview.substring(0, 120) + (preview.length > 120 ? '…' : '');
+    card.appendChild(snippet);
+
+    const actions = document.createElement('div');
+    actions.className = 'take-actions';
+
+    const viewBtn = document.createElement('button');
+    viewBtn.className = 'take-btn';
+    viewBtn.textContent = 'View transcript';
+    viewBtn.addEventListener('click', (function(t) {
+      return function() {
+        var box = document.querySelector('.transcript-box');
+        if (box) { box.textContent = t.transcript; box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      };
+    })(take));
+    actions.appendChild(viewBtn);
+
+    const cpBtn = document.createElement('button');
+    cpBtn.className = 'take-btn';
+    cpBtn.textContent = 'Copy';
+    cpBtn.addEventListener('click', (function(t) {
+      return function() { navigator.clipboard.writeText(t.transcript); };
+    })(take));
+    actions.appendChild(cpBtn);
+
+    const favBtn = document.createElement('button');
+    favBtn.className = 'take-btn fav-btn';
+    favBtn.textContent = favIndex === idx ? '★ Favourite' : '☆ Mark favourite';
+    favBtn.addEventListener('click', (function(i) {
+      return function() {
+        favIndex = (favIndex === i) ? null : i;
+        refreshVault();
+      };
+    })(idx));
+    actions.appendChild(favBtn);
+
+    card.appendChild(actions);
+    section.appendChild(card);
+  });
+
+  container.appendChild(section);
+}
+
+function refreshVault() {
+  var existing = document.getElementById('vault');
+  var container = existing ? existing.parentElement : null;
+  if (existing) existing.remove();
+  if (container) renderVault(container);
+}
+
+render();
+</script>
+</body>
+</html>
